@@ -1,0 +1,6 @@
+@ProjetoBancoAulaApi_HostAddress = http://localhost:5063
+
+GET {{ProjetoBancoAulaApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
