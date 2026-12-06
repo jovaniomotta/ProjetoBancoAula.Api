@@ -17,7 +17,7 @@ public class ContaService : IContaService
     }
      public async Task<ContaDetalheDto> ObterAsync(int id)
     {
-        var conta = await _contaRepository.ObterAsync(id) ?? throw new KeyNotFoundException($"Conta com ID {id} não encontrada.")/*To do criar middleware e tratar*/;
+        var conta = await _contaRepository.ObterPorIdAsync  (id) ?? throw new KeyNotFoundException($"Conta com ID {id} não encontrada.")/*To do criar middleware e tratar*/;
         return conta.toDetalhe();
     }
     public async Task<ContaResponseDto> AbrirAsync(AbrirContaDto dto)
@@ -25,8 +25,7 @@ public class ContaService : IContaService
         var tipo = dto.Tipo;
         if (!Enum.IsDefined(tipo))
             throw new ArgumentException($"Tipo de conta inválido");
-        if (await _contaRepository.ExisteContaComNumeroAsync(dto.Numero))
-            throw new InvalidOperationException($"Já existe uma conta com o número {dto.Numero}.");
+
         // To do criar cliente repository e agencia repository e validar se existe cliente e agencia com os ids passados
         // if (await _clienteRepository.ExisteContaComClienteIdAsync(dto.ClienteId))
         //     throw new InvalidOperationException($"O cliente com ID {dto.ClienteId} já possui uma conta.");
@@ -57,7 +56,7 @@ public class ContaService : IContaService
 
     public async Task<bool> EncerrarContaAsync(int id)
     {
-        var conta = await _contaRepository.ObterAsync(id);
+        var conta = await _contaRepository.ObterPorIdAsync(id);
         //To do criar middleware e tratar exceção
         if (conta == null)
         {
@@ -65,6 +64,6 @@ public class ContaService : IContaService
         }
         conta.Encerrar();
         await _contaRepository.AtualizarAsync(conta);
-        return conta;
+        return true;
     }
 }
