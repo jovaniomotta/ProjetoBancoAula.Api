@@ -13,12 +13,12 @@ public class ContaService : IContaService
         public async Task<IEnumerable<ContaResponseDto>> ListarContasAsync(int? clienteId, int? agenciaId, TipoConta? tipo, bool? ativa)
     {
         var contas = await _contaRepository.ListarAsync(clienteId, agenciaId, tipo, ativa);
-        return contas.Select(c => c.toResponse()).ToList();
+        return contas.Select(c => c.ToResponse()).ToList();
     }
      public async Task<ContaDetalheDto> ObterAsync(int id)
     {
         var conta = await _contaRepository.ObterPorIdAsync  (id) ?? throw new KeyNotFoundException($"Conta com ID {id} não encontrada.")/*To do criar middleware e tratar*/;
-        return conta.toDetalhe();
+        return conta.ToDetalhe();
     }
     public async Task<ContaResponseDto> AbrirAsync(AbrirContaDto dto)
     {
@@ -51,7 +51,7 @@ public class ContaService : IContaService
             _ => throw new ArgumentException($"Tipo de conta inválido.")
         };
         await _contaRepository.AdicionarAsync(conta);
-        return conta.toResponse();
+        return conta.ToResponse();
     }
 
     public async Task<bool> EncerrarContaAsync(int id)
